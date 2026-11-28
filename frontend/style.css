@@ -508,37 +508,47 @@ img { display: inline-block; vertical-align: middle; }
 
 .stats-bar__item {
   flex: 1;
-  padding: 0.75rem 0;
+  padding: 1.1rem 0.5rem;
   text-align: center;
-  border-right: 1px solid var(--border);
+  position: relative;
   transition: background var(--transition);
 }
 
-.stats-bar__item:last-child { border-right: none; }
+.stats-bar__item + .stats-bar__item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: var(--border);
+}
+
 .stats-bar__item:hover { background: var(--surface-2); }
 
 .stats-bar__num {
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-family: var(--font-score);
+  font-size: 2rem;
+  font-weight: 800;
   color: var(--gold);
   display: block;
   line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-bar__lbl {
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   color: var(--text-3);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {
-  .stats-bar__num { font-size: 1.1rem; }
-  .stats-bar__lbl { font-size: 0.5rem; }
-  .stats-bar__item { padding: 0.6rem 0; }
+  .stats-bar__num { font-size: 1.5rem; }
+  .stats-bar__lbl { font-size: 0.52rem; }
+  .stats-bar__item { padding: 0.85rem 0.25rem; }
 }
 
 /* ─── Hero Card ────────────────────────────────────────────────────────────── */
