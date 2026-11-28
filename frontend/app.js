@@ -173,7 +173,7 @@ function renderSchedule(matches, containerId) {
         const statusCls = finished ? 'status--finished' : live ? 'status--live' : 'status--scheduled';
         const groupLabel = m.group ? `Grupo ${m.group.replace('GROUP_', '')}` : (m.stage === 'ROUND_OF_16' ? 'Oitavas' : m.stage === 'QUARTER_FINALS' ? 'Quartas' : m.stage === 'SEMI_FINALS' ? 'Semi' : m.stage === 'FINAL' ? 'Final' : '');
         return `
-          <div class="schedule-item ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})"` : ''}>
+          <div class="schedule-item anim-fade-up ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})"` : ''}>
             <div class="schedule-item__time">${live ? `<span class="live-dot"></span>` : ''}${formatTime(m.utcDate)}</div>
             <div class="schedule-item__teams">
               <div class="schedule-item__team">
@@ -206,12 +206,12 @@ function renderStandings(standings) {
     return;
   }
 
-  el.innerHTML = standings.map((group) => {
+  el.innerHTML = standings.map((group, i) => {
     const title = group.group
       ? `Grupo ${group.group.split(/[_\s]/).pop()}`
       : group.stage || 'Classificação';
     return `
-      <div class="standings-group">
+      <div class="standings-group anim-fade-up" style="animation-delay:${i * 0.08}s">
         <div class="standings-group__title">${title}</div>
         <table class="standings-table">
           <thead>
@@ -282,7 +282,7 @@ function renderScorers(scorers) {
         <span title="Pênaltis">P</span>
       </div>
       ${scorers.map((s, i) => `
-        <div class="scorer-row ${i < 3 ? 'scorer-row--top' : ''}">
+        <div class="scorer-row anim-fade-up ${i < 3 ? 'scorer-row--top' : ''}">
           <span class="scorer-rank ${i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : ''}">${i + 1}</span>
           <div class="scorer-player">
             <span class="scorer-name">${s.player.name}</span>
