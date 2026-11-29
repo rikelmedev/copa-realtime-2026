@@ -304,6 +304,20 @@ img { display: inline-block; vertical-align: middle; }
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
 }
 
 .section-title {
@@ -312,7 +326,7 @@ img { display: inline-block; vertical-align: middle; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--text-2);
+  color: var(--text-1);
   display: flex;
   align-items: center;
   gap: 0.5rem;
