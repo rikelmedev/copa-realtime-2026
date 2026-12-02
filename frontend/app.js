@@ -691,6 +691,8 @@ function buildModalHead(m) {
 
   return `
     <div class="md-head">
+      ${m.homeTeam?.crest ? `<div class="md-crest-bleed md-crest-bleed--home" style="background-image:url('${m.homeTeam.crest}')"></div>` : ''}
+      ${m.awayTeam?.crest ? `<div class="md-crest-bleed md-crest-bleed--away" style="background-image:url('${m.awayTeam.crest}')"></div>` : ''}
       <div class="md-meta">
         ${matchIsLive
           ? `<span class="md-live-badge"><span class="live-dot"></span> AO VIVO${minute ? ` · ${minute}` : ''} · atualiza em 30s</span>`

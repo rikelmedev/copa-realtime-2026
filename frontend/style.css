@@ -1407,7 +1407,25 @@ img { display: inline-block; vertical-align: middle; }
   padding: 1.25rem 1.5rem 1rem;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+  position: relative;
+  overflow: hidden;
 }
+
+.md-crest-bleed {
+  position: absolute;
+  top: -20%;
+  width: 180px;
+  height: 180px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.055;
+  filter: blur(22px) saturate(1.4);
+  pointer-events: none;
+}
+
+.md-crest-bleed--home { left: -20px; background-position: left center; }
+.md-crest-bleed--away { right: -20px; background-position: right center; }
 
 .md-meta {
   text-align: center;
