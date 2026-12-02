@@ -738,13 +738,30 @@ function buildModalHead(m) {
 }
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
+function moveTabIndicator(btn) {
+  const indicator = document.querySelector('.tabs-nav__indicator');
+  const nav = btn.closest('.tabs-nav');
+  if (!indicator || !nav) return;
+  const navRect = nav.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  indicator.style.left = `${btnRect.left - navRect.left + nav.scrollLeft}px`;
+  indicator.style.width = `${btnRect.width}px`;
+}
+
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    moveTabIndicator(btn);
   });
+});
+
+// posiciona o indicador na tab ativa inicial
+requestAnimationFrame(() => {
+  const active = document.querySelector('.tab-btn.active');
+  if (active) moveTabIndicator(active);
 });
 
 // ─── WebSocket ────────────────────────────────────────────────────────────────

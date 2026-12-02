@@ -285,14 +285,22 @@ img { display: inline-block; vertical-align: middle; }
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.75rem 1.2rem;
-  transition: color var(--transition), border-color var(--transition);
+  transition: color var(--transition);
+  position: relative;
+  z-index: 1;
 }
 
 .tab-btn:hover { color: var(--text-2); }
+.tab-btn.active { color: var(--text-1); }
 
-.tab-btn.active {
-  color: var(--text-1);
-  border-bottom-color: #C8A432;
+.tabs-nav__indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px 2px 0 0;
+  transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
 }
 
 /* ─── Tab Panes ────────────────────────────────────────────────────────────── */
