@@ -1258,13 +1258,23 @@ img { display: inline-block; vertical-align: middle; }
 .scorer-row:hover { background: var(--surface-2); }
 
 .scorer-row--top { background: rgba(200,164,50,0.04); }
+.scorer-row--rank-1 { border-left: 3px solid #FFD700; background: rgba(255,215,0,0.05); }
+.scorer-row--rank-2 { border-left: 3px solid #C0C0C0; }
+.scorer-row--rank-3 { border-left: 3px solid #CD7F32; }
+.scorer-row--rank-1 .scorer-name { font-size: 0.95rem; color: var(--text-1); }
+.scorer-row--rank-1 .scorer-goals { font-size: 1.25rem; }
 
 .scorer-rank {
   font-family: 'Oswald', sans-serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-3);
   text-align: center;
+}
+
+.scorer-rank--medal {
+  font-size: 1.3rem;
+  line-height: 1;
 }
 
 .rank-1 { color: #FFD700; }
@@ -1298,8 +1308,8 @@ img { display: inline-block; vertical-align: middle; }
 
 .scorer-team .crest,
 .scorer-team .crest-placeholder {
-  width: 20px; height: 20px;
-  font-size: 0.5rem;
+  width: 24px; height: 24px;
+  font-size: 0.55rem;
 }
 
 .scorer-goals {

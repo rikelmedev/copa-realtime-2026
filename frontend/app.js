@@ -281,9 +281,14 @@ function renderScorers(scorers) {
         <span title="Assistências">🅰️</span>
         <span title="Pênaltis">P</span>
       </div>
-      ${scorers.map((s, i) => `
-        <div class="scorer-row anim-fade-up ${i < 3 ? 'scorer-row--top' : ''}">
-          <span class="scorer-rank ${i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : ''}">${i + 1}</span>
+      ${scorers.map((s, i) => {
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : null;
+        const rankContent = medal
+          ? `<span class="scorer-rank scorer-rank--medal">${medal}</span>`
+          : `<span class="scorer-rank">${i + 1}</span>`;
+        return `
+        <div class="scorer-row anim-fade-up ${i < 3 ? `scorer-row--top scorer-row--rank-${i + 1}` : ''}">
+          ${rankContent}
           <div class="scorer-player">
             <span class="scorer-name">${s.player.name}</span>
             <span class="scorer-nat">${s.player.nationality || ''}</span>
@@ -295,7 +300,8 @@ function renderScorers(scorers) {
           <span class="scorer-goals">${s.goals ?? s.numberOfGoals ?? 0}</span>
           <span class="scorer-assists">${s.assists ?? '—'}</span>
           <span class="scorer-pen">${s.penalties ?? '—'}</span>
-        </div>`).join('')}
+        </div>`;
+      }).join('')}
     </div>`;
 }
 
