@@ -7,6 +7,15 @@ const WS_URL = window.location.hostname !== 'localhost'
 let competitions = [];
 let currentCompetition = null;
 
+// ─── Empty State ──────────────────────────────────────────────────────────────
+function emptyState(icon, msg, sub = '') {
+  return `<div class="empty-state">
+    <span class="empty-state__icon">${icon}</span>
+    <span class="empty-state__msg">${msg}</span>
+    ${sub ? `<span class="empty-state__sub">${sub}</span>` : ''}
+  </div>`;
+}
+
 // ─── Utils ────────────────────────────────────────────────────────────────────
 function formatDate(utcDate) {
   const d = new Date(utcDate);
@@ -105,7 +114,7 @@ function renderLiveMatches(matches) {
   const count = document.getElementById('liveCount');
 
   if (!matches.length) {
-    el.innerHTML = '<div class="empty-state">Nenhum jogo ao vivo no momento</div>';
+    el.innerHTML = emptyState('📺', 'Nenhum jogo ao vivo no momento', 'Volte quando uma partida começar');
     count.textContent = '';
     document.getElementById('section-live').style.display = 'none';
     return;
@@ -150,7 +159,7 @@ function renderSchedule(matches, containerId) {
   const el = document.getElementById(containerId);
 
   if (!matches.length) {
-    el.innerHTML = '<div class="empty-state">Nenhum jogo encontrado</div>';
+    el.innerHTML = emptyState('🗓️', 'Nenhum jogo encontrado');
     return;
   }
 
@@ -202,7 +211,7 @@ function renderStandings(standings) {
   const el = document.getElementById('standings');
 
   if (!standings.length) {
-    el.innerHTML = '<div class="empty-state">Classificação não disponível</div>';
+    el.innerHTML = emptyState('📊', 'Classificação não disponível', 'Os dados serão carregados em breve');
     return;
   }
 
@@ -267,7 +276,7 @@ function renderScorers(scorers) {
   const el = document.getElementById('scorers');
 
   if (!scorers.length) {
-    el.innerHTML = '<div class="empty-state">Artilheiros não disponíveis ainda</div>';
+    el.innerHTML = emptyState('🥅', 'Artilheiros não disponíveis ainda', 'Os dados aparecem após as primeiras rodadas');
     return;
   }
 
