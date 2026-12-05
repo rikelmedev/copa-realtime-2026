@@ -174,7 +174,7 @@ function renderSchedule(matches, containerId) {
         const groupLabel = m.group ? `Grupo ${m.group.replace('GROUP_', '')}` : (m.stage === 'ROUND_OF_16' ? 'Oitavas' : m.stage === 'QUARTER_FINALS' ? 'Quartas' : m.stage === 'SEMI_FINALS' ? 'Semi' : m.stage === 'FINAL' ? 'Final' : '');
         return `
           <div class="schedule-item anim-fade-up ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})"` : ''}>
-            <div class="schedule-item__time">${live ? `<span class="live-dot"></span>` : ''}${formatTime(m.utcDate)}</div>
+            <div class="schedule-item__time">${live ? `<span class="live-dot"></span>` : ''}${formatTime(m.utcDate)}${isFavMatch(m) ? `<span class="fav-badge" title="Meu time">⭐</span>` : ''}</div>
             <div class="schedule-item__teams">
               <div class="schedule-item__team">
                 ${crestImg(m.homeTeam.crest, m.homeTeam.tla)}
