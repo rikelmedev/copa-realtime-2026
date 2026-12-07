@@ -79,6 +79,14 @@ function apiPath(path) {
 }
 
 // ─── Seletor de Competição ───────────────────────────────────────────────────
+const COMP_ICONS = {
+  2001: '🏆',  // Champions League
+  2002: '🟠',  // Europa League
+  2021: '🦁',  // Premier League
+  2013: '🇧🇷', // Brasileirão
+  2152: '🌎',  // Libertadores
+};
+
 const COMP_COLORS = {
   2001: '#4d9fff',  // Champions League — azul UEFA
   2002: '#ff7a1a',  // Europa League — laranja
@@ -92,13 +100,14 @@ function renderCompetitionPicker() {
   if (!el || !competitions.length) return;
   el.innerHTML = competitions.map((c) => {
     const color = COMP_COLORS[c.id] || '#3b82f6';
+    const icon  = COMP_ICONS[c.id] || '⚽';
     const isActive = currentCompetition?.id === c.id;
     return `
       <button
         class="comp-pill ${isActive ? 'comp-pill--active' : ''}"
         style="--comp-color:${color}"
         onclick="selectCompetition(${c.id})"
-      >${c.name}</button>`;
+      ><span class="comp-pill__icon">${icon}</span>${c.short || c.name}</button>`;
   }).join('');
 }
 

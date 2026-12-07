@@ -267,9 +267,17 @@ img { display: inline-block; vertical-align: middle; }
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.85rem;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.comp-pill__icon {
+  font-size: 0.95rem;
+  line-height: 1;
 }
 .comp-pill:hover {
   background: color-mix(in srgb, var(--comp-color) 10%, var(--surface-2));
