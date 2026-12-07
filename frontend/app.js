@@ -830,6 +830,12 @@ socket.on('atualizacao', (event) => {
     void overlay.offsetWidth;
     overlay.classList.add('show');
     setTimeout(() => overlay.classList.remove('show'), 4000);
+    document.querySelectorAll('.match-card__score').forEach((el) => {
+      el.classList.remove('score-gol');
+      void el.offsetWidth;
+      el.classList.add('score-gol');
+      setTimeout(() => el.classList.remove('score-gol'), 1200);
+    });
     fetchAPI('/api/live').then(renderLiveMatches).catch(() => {});
   }
   if (event.type === 'MATCH_START') {

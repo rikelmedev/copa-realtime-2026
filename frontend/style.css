@@ -952,6 +952,18 @@ img { display: inline-block; vertical-align: middle; }
   font-variant-numeric: tabular-nums;
   min-width: 1.5rem;
   text-align: center;
+  transition: color 0.2s ease;
+}
+
+@keyframes score-gol-flash {
+  0%   { transform: scale(1);    color: inherit; }
+  20%  { transform: scale(1.35); color: #22C55E; }
+  50%  { transform: scale(1.2);  color: #22C55E; }
+  100% { transform: scale(1);    color: inherit; }
+}
+
+.match-card__score.score-gol {
+  animation: score-gol-flash 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .match-card__sep {
