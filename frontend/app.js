@@ -109,9 +109,26 @@ function selectCompetition(id) {
 }
 
 // ─── Live Matches ─────────────────────────────────────────────────────────────
+function updatePageTitle(matches) {
+  if (!matches.length) {
+    document.title = 'Futebol ao Vivo';
+    return;
+  }
+  const m = matches[0];
+  const h = m.score?.fullTime?.home ?? m.score?.halfTime?.home ?? 0;
+  const a = m.score?.fullTime?.away ?? m.score?.halfTime?.away ?? 0;
+  const home = m.homeTeam?.tla || m.homeTeam?.shortName || '';
+  const away = m.awayTeam?.tla || m.awayTeam?.shortName || '';
+  const min  = m.minute ? ` ${m.minute}'` : '';
+  const extra = matches.length > 1 ? ` +${matches.length - 1}` : '';
+  document.title = `⚽ ${home} ${h}–${a} ${away}${min}${extra} | Futebol ao Vivo`;
+}
+
 function renderLiveMatches(matches) {
   const el = document.getElementById('liveMatches');
   const count = document.getElementById('liveCount');
+
+  updatePageTitle(matches);
 
   if (!matches.length) {
     el.innerHTML = emptyState('📺', 'Nenhum jogo ao vivo no momento', 'Volte quando uma partida começar');
