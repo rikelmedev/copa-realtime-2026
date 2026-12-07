@@ -559,6 +559,12 @@ async function loadAll() {
     renderStandings(standingsVal);
     renderScorers(scorersVal);
 
+    const footer = document.getElementById('lastUpdate');
+    if (footer) {
+      const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+      footer.textContent = `Atualizado às ${time}`;
+    }
+
   } catch (err) {
     console.error('Erro ao carregar dados:', err);
   }
