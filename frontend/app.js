@@ -198,7 +198,10 @@ function renderSchedule(matches, containerId) {
 
   el.innerHTML = Object.entries(grouped).map(([date, games]) => `
     <div class="schedule-group">
-      <div class="schedule-group__date">${date}</div>
+      <div class="schedule-group__date">
+        <span>${date}</span>
+        <span class="schedule-group__count">${games.length} jogo${games.length !== 1 ? 's' : ''}</span>
+      </div>
       ${games.map((m) => {
         const finished = m.status === 'FINISHED';
         const live = m.status === 'IN_PLAY' || m.status === 'PAUSED';
