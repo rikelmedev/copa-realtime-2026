@@ -209,7 +209,8 @@ function renderSchedule(matches, containerId) {
         const a = m.score?.fullTime?.away ?? m.score?.halfTime?.away;
         const hasScore = h !== null && h !== undefined;
         const statusCls = finished ? 'status--finished' : live ? 'status--live' : 'status--scheduled';
-        const groupLabel = m.group ? `Grupo ${m.group.replace('GROUP_', '')}` : (m.stage === 'ROUND_OF_16' ? 'Oitavas' : m.stage === 'QUARTER_FINALS' ? 'Quartas' : m.stage === 'SEMI_FINALS' ? 'Semi' : m.stage === 'FINAL' ? 'Final' : '');
+        const stageLabel = m.group ? `Grupo ${m.group.replace('GROUP_', '')}` : (m.stage === 'ROUND_OF_16' ? 'Oitavas' : m.stage === 'QUARTER_FINALS' ? 'Quartas' : m.stage === 'SEMI_FINALS' ? 'Semi' : m.stage === 'FINAL' ? 'Final' : '');
+        const groupLabel = stageLabel || (m.matchday ? `Rd ${m.matchday}` : '');
         const winner = m.score?.winner;
         const homeWon = finished && winner === 'HOME_TEAM';
         const awayWon = finished && winner === 'AWAY_TEAM';
@@ -230,7 +231,7 @@ function renderSchedule(matches, containerId) {
               </div>
             </div>
             <div class="schedule-item__right">
-              ${groupLabel ? `<span class="schedule-item__group">${groupLabel}</span>` : ''}
+              ${groupLabel ? `<span class="schedule-item__group${!stageLabel && m.matchday ? ' schedule-item__group--rd' : ''}">${groupLabel}</span>` : ''}
               <span class="schedule-item__status ${statusCls}">${statusLabel(m.status, m.minute)}</span>
             </div>
           </div>`;
@@ -580,15 +581,18 @@ async function loadAll() {
 let modalRefreshInterval = null;
 
 function closeModal(e) {
-  if (e.target.id === 'matchModal') {
-    document.getElementById('matchModal').classList.remove('show');
-    if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
-  }
+  if (e.target.id === 'matchModal') dismissModal();
+}
+
+function dismissModal() {
+  document.getElementById('matchModal').classList.remove('show');
+  if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelector('.modal__close')?.addEventListener('click', () => {
-    if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
+  document.querySelector('.modal__close')?.addEventListener('click', dismissModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dismissModal();
   });
 });
 
