@@ -1073,12 +1073,16 @@ img { display: inline-block; vertical-align: middle; }
   gap: 0.4rem;
   font-size: 0.82rem;
   font-weight: 500;
+  transition: color 0.15s ease;
 }
 
 .schedule-item__team--away {
   flex-direction: row-reverse;
   text-align: right;
 }
+
+.team--winner { color: var(--text-1); font-weight: 700; }
+.team--loser  { color: var(--text-3); font-weight: 400; opacity: 0.7; }
 
 .schedule-item__team .crest,
 .schedule-item__team .crest-placeholder {

@@ -207,18 +207,21 @@ function renderSchedule(matches, containerId) {
         const hasScore = h !== null && h !== undefined;
         const statusCls = finished ? 'status--finished' : live ? 'status--live' : 'status--scheduled';
         const groupLabel = m.group ? `Grupo ${m.group.replace('GROUP_', '')}` : (m.stage === 'ROUND_OF_16' ? 'Oitavas' : m.stage === 'QUARTER_FINALS' ? 'Quartas' : m.stage === 'SEMI_FINALS' ? 'Semi' : m.stage === 'FINAL' ? 'Final' : '');
+        const winner = m.score?.winner;
+        const homeWon = finished && winner === 'HOME_TEAM';
+        const awayWon = finished && winner === 'AWAY_TEAM';
         return `
           <div class="schedule-item anim-fade-up ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})"` : ''}>
             <div class="schedule-item__time">${live ? `<span class="live-dot"></span>` : ''}${formatTime(m.utcDate)}${isFavMatch(m) ? `<span class="fav-badge" title="Meu time">⭐</span>` : ''}</div>
             <div class="schedule-item__teams">
-              <div class="schedule-item__team">
+              <div class="schedule-item__team ${homeWon ? 'team--winner' : awayWon ? 'team--loser' : ''}">
                 ${crestImg(m.homeTeam.crest, m.homeTeam.tla)}
                 <span>${m.homeTeam.shortName || m.homeTeam.name}</span>
               </div>
               <div class="schedule-item__score ${hasScore ? 'has-score' : ''}">
                 ${hasScore ? `<b>${h}</b><span>:</span><b>${a}</b>` : '<span class="vs">VS</span>'}
               </div>
-              <div class="schedule-item__team schedule-item__team--away">
+              <div class="schedule-item__team schedule-item__team--away ${awayWon ? 'team--winner' : homeWon ? 'team--loser' : ''}">
                 <span>${m.awayTeam.shortName || m.awayTeam.name}</span>
                 ${crestImg(m.awayTeam.crest, m.awayTeam.tla)}
               </div>
