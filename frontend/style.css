@@ -869,7 +869,14 @@ img { display: inline-block; vertical-align: middle; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1rem 1.2rem;
-  transition: border-color var(--transition);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.match-card:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 
 .match-card--live {
@@ -878,6 +885,12 @@ img { display: inline-block; vertical-align: middle; }
   box-shadow: 0 0 0 1px rgba(255,59,59,0), 0 2px 12px rgba(0,0,0,0.3);
   animation: live-card-pulse 2.4s ease-in-out infinite;
   position: relative;
+}
+
+.match-card--live:hover {
+  background: linear-gradient(135deg, rgba(255,59,59,0.1) 0%, var(--surface-2) 60%);
+  border-color: rgba(255,59,59,0.7);
+  animation-play-state: paused;
 }
 
 @keyframes live-card-pulse {
