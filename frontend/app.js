@@ -260,14 +260,14 @@ function renderStandings(standings) {
             <tr>
               <th>#</th>
               <th class="th-team">Time</th>
-              <th title="Jogos">J</th>
-              <th title="Vitórias">V</th>
-              <th title="Empates">E</th>
-              <th title="Derrotas">D</th>
-              <th title="Gols Pró">GP</th>
-              <th title="Gols Contra">GC</th>
-              <th title="Saldo de Gols">SG</th>
-              <th title="Pontos">Pts</th>
+              <th data-tip="Jogos">J</th>
+              <th data-tip="Vitórias">V</th>
+              <th data-tip="Empates">E</th>
+              <th data-tip="Derrotas">D</th>
+              <th data-tip="Gols Pró">GP</th>
+              <th data-tip="Gols Contra">GC</th>
+              <th data-tip="Saldo de Gols">SG</th>
+              <th data-tip="Pontos">Pts</th>
             </tr>
           </thead>
           <tbody>
