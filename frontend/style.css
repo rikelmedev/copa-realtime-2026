@@ -1172,6 +1172,12 @@ img { display: inline-block; vertical-align: middle; }
   border-radius: 4px;
 }
 
+.schedule-item__group--rd {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
 /* ─── Standings ────────────────────────────────────────────────────────────── */
 .standings-container {
   display: flex;
@@ -1968,4 +1974,20 @@ img { display: inline-block; vertical-align: middle; }
   .scorer-goals { font-size: 0.95rem; }
   .scorer-assists { font-size: 0.75rem; }
   .scorer-rank { font-size: 0.85rem; }
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .anim-fade-up { animation: none; opacity: 1; transform: none; }
+  .live-dot { animation: none; }
+  .match-card--live { animation: none; }
+  .skeleton { animation: none; background: var(--surface-2); }
 }
