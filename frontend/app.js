@@ -311,6 +311,13 @@ function renderSchedule(matches, containerId) {
     </div>`).join('');
 }
 
+function renderForm(form) {
+  if (!form) return '<span class="form-dots form-dots--empty">—</span>';
+  return `<span class="form-dots">${form.split('').slice(-5).map(r =>
+    `<span class="form-dot form-dot--${r === 'W' ? 'w' : r === 'D' ? 'd' : 'l'}" title="${r === 'W' ? 'Vitória' : r === 'D' ? 'Empate' : 'Derrota'}"></span>`
+  ).join('')}</span>`;
+}
+
 // ─── Standings ────────────────────────────────────────────────────────────────
 function renderStandings(standings) {
   const el = document.getElementById('standings');
@@ -340,6 +347,7 @@ function renderStandings(standings) {
               <th data-tip="Gols Contra">GC</th>
               <th data-tip="Saldo de Gols">SG</th>
               <th data-tip="Pontos">Pts</th>
+              <th data-tip="Últimos 5 jogos" class="th-form">Forma</th>
             </tr>
           </thead>
           <tbody>
@@ -364,6 +372,7 @@ function renderStandings(standings) {
                   ${row.goalDifference > 0 ? '+' : ''}${row.goalDifference}
                 </td>
                 <td class="td-pts">${row.points}</td>
+                <td class="td-form">${renderForm(row.form)}</td>
               </tr>`;
               }).join('')}
           </tbody>

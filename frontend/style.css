@@ -1284,6 +1284,33 @@ img { display: inline-block; vertical-align: middle; }
   border-left: 4px solid rgba(239, 68, 68, 0.35);
 }
 
+.th-form, .td-form { text-align: left !important; padding-left: 0.6rem !important; }
+
+.form-dots {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.form-dots--empty { color: var(--text-3); font-size: 0.7rem; }
+
+.form-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.form-dot--w { background: #22C55E; }
+.form-dot--d { background: #C8A432; }
+.form-dot--l { background: rgba(239, 68, 68, 0.6); }
+
+/* Ocultar coluna forma em mobile pequeno */
+@media (max-width: 480px) {
+  .standings-table .th-form,
+  .standings-table .td-form { display: none; }
+}
+
 .standings-table tbody tr.tr--fav {
   background: color-mix(in srgb, var(--accent) 7%, transparent) !important;
 }
