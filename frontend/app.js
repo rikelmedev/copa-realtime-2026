@@ -345,8 +345,9 @@ function renderStandings(standings) {
           <tbody>
             ${group.table.map((row) => {
                 const zoneCls = row.position <= 2 ? 'tr--qualified' : row.position === 3 ? 'tr--maybe' : 'tr--eliminated';
+                const isFav = favTeam && row.team.tla === favTeam.tla;
                 return `
-              <tr class="${zoneCls}">
+              <tr class="${zoneCls}${isFav ? ' tr--fav' : ''}">
                 <td class="td-pos">${row.position}</td>
                 <td class="td-team">
                   ${crestImg(row.team.crest, row.team.tla)}

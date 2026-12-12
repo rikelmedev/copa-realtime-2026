@@ -1284,6 +1284,16 @@ img { display: inline-block; vertical-align: middle; }
   border-left: 4px solid rgba(239, 68, 68, 0.35);
 }
 
+.standings-table tbody tr.tr--fav {
+  background: color-mix(in srgb, var(--accent) 7%, transparent) !important;
+}
+
+.standings-table tbody tr.tr--fav .td-name,
+.standings-table tbody tr.tr--fav .td-tla {
+  font-weight: 700;
+  color: var(--text-1);
+}
+
 .standings-legend {
   display: flex;
   gap: 1rem;
