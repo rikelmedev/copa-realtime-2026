@@ -1130,10 +1130,21 @@ img { display: inline-block; vertical-align: middle; }
 }
 
 .schedule-item__score.has-score {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--text-1);
-  gap: 0.3rem;
+  gap: 0.25rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  line-height: 1;
+}
+
+.schedule-item__score.has-score span {
+  color: var(--text-3);
+  font-weight: 400;
+  font-size: 0.85rem;
 }
 
 .schedule-item__score .vs {
@@ -1948,6 +1959,7 @@ img { display: inline-block; vertical-align: middle; }
     max-width: 80px;
   }
   .schedule-item__score { font-size: 0.78rem; }
+  .schedule-item__score.has-score { font-size: 0.9rem; padding: 0.15rem 0.35rem; }
   .schedule-item__status { font-size: 0.6rem; }
 
   /* Standings: hide extra stat columns (GP, GC, SG) */
