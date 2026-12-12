@@ -1365,6 +1365,57 @@ img { display: inline-block; vertical-align: middle; }
 .td-pos { color: #22C55E; }
 .td-neg { color: #EF4444; }
 
+/* ─── Next Match Countdown ──────────────────────────────────────────────────── */
+.next-match-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.4rem 1rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.nmc__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.nmc__countdown {
+  font-family: var(--font-score);
+  font-size: 2.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.nmc__match {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-top: 0.2rem;
+}
+
+.nmc__vs {
+  font-size: 0.65rem;
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.nmc__time {
+  font-size: 0.7rem;
+  color: var(--text-3);
+}
+
 /* ─── Site Footer ───────────────────────────────────────────────────────────── */
 .site-footer {
   padding: 1rem 1.5rem;

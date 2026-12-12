@@ -163,18 +163,60 @@ function updatePageTitle(matches) {
   document.title = `⚽ ${home} ${h}–${a} ${away}${min}${extra} | Futebol ao Vivo`;
 }
 
-function renderLiveMatches(matches) {
+let _countdownInterval = null;
+
+function renderNextMatchCard(allMatches) {
+  const card = document.getElementById('nextMatchCard');
+  if (!card) return;
+  const upcoming = allMatches
+    .filter(m => m.status === 'TIMED' || m.status === 'SCHEDULED')
+    .sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));
+  const next = upcoming[0];
+  if (!next) { card.style.display = 'none'; return; }
+
+  if (_countdownInterval) clearInterval(_countdownInterval);
+
+  function render() {
+    const diff = new Date(next.utcDate) - Date.now();
+    if (diff <= 0) { card.style.display = 'none'; clearInterval(_countdownInterval); return; }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    const timeStr = h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    card.style.display = '';
+    card.innerHTML = `
+      <div class="nmc__label">Próximo jogo em</div>
+      <div class="nmc__countdown">${timeStr}</div>
+      <div class="nmc__match">
+        <span class="nmc__team">${next.homeTeam?.shortName || next.homeTeam?.name || '?'}</span>
+        <span class="nmc__vs">×</span>
+        <span class="nmc__team">${next.awayTeam?.shortName || next.awayTeam?.name || '?'}</span>
+      </div>
+      <div class="nmc__time">${formatTime(next.utcDate)}</div>`;
+  }
+
+  render();
+  _countdownInterval = setInterval(render, 1000);
+}
+
+function renderLiveMatches(matches, allMatches = []) {
   const el = document.getElementById('liveMatches');
   const count = document.getElementById('liveCount');
 
   updatePageTitle(matches);
 
   if (!matches.length) {
-    el.innerHTML = emptyState('📺', 'Nenhum jogo ao vivo no momento', 'Volte quando uma partida começar');
+    el.innerHTML = '';
     count.textContent = '';
-    document.getElementById('section-live').style.display = 'none';
+    document.getElementById('section-live').style.display = '';
+    renderNextMatchCard(allMatches);
     return;
   }
+
+  const card = document.getElementById('nextMatchCard');
+  if (card) card.style.display = 'none';
+  if (_countdownInterval) { clearInterval(_countdownInterval); _countdownInterval = null; }
 
   document.getElementById('section-live').style.display = '';
   count.textContent = `${matches.length} ao vivo`;
@@ -576,7 +618,7 @@ async function loadAll() {
 
     renderHero(liveData, allData);
     renderStats(allData);
-    renderLiveMatches(liveData);
+    renderLiveMatches(liveData, allData);
 
     const now = new Date();
     const todayGames = allData.filter((m) => isToday(m.utcDate));
@@ -882,10 +924,10 @@ socket.on('atualizacao', (event) => {
       el.classList.add('score-gol');
       setTimeout(() => el.classList.remove('score-gol'), 1200);
     });
-    fetchAPI('/api/live').then(renderLiveMatches).catch(() => {});
+    fetchAPI('/api/live').then(d => renderLiveMatches(d, [])).catch(() => {});
   }
   if (event.type === 'MATCH_START') {
-    fetchAPI('/api/live').then(renderLiveMatches).catch(() => {});
+    fetchAPI('/api/live').then(d => renderLiveMatches(d, [])).catch(() => {});
   }
   loadAll();
 });
