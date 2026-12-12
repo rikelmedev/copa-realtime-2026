@@ -3,6 +3,36 @@ const WS_URL = window.location.hostname !== 'localhost'
   ? 'https://impartial-gratitude-production-3dfe.up.railway.app'
   : 'http://localhost:3001';
 
+// ─── Flag emoji ───────────────────────────────────────────────────────────────
+const NATIONALITY_ISO = {
+  'Brazil': 'BR', 'Argentina': 'AR', 'France': 'FR', 'England': 'GB-ENG',
+  'Spain': 'ES', 'Germany': 'DE', 'Portugal': 'PT', 'Netherlands': 'NL',
+  'Italy': 'IT', 'Belgium': 'BE', 'Uruguay': 'UY', 'Colombia': 'CO',
+  'Chile': 'CL', 'Mexico': 'MX', 'Croatia': 'HR', 'Serbia': 'RS',
+  'Poland': 'PL', 'Denmark': 'DK', 'Switzerland': 'CH', 'Norway': 'NO',
+  'Sweden': 'SE', 'Austria': 'AT', 'Czech Republic': 'CZ', 'Slovakia': 'SK',
+  'Hungary': 'HU', 'Romania': 'RO', 'Turkey': 'TR', 'Greece': 'GR',
+  'Morocco': 'MA', 'Senegal': 'SN', 'Nigeria': 'NG', 'Ghana': 'GH',
+  'Ivory Coast': 'CI', 'Cameroon': 'CM', 'Egypt': 'EG', 'Algeria': 'DZ',
+  'Japan': 'JP', 'South Korea': 'KR', 'Australia': 'AU', 'Iran': 'IR',
+  'Saudi Arabia': 'SA', 'Qatar': 'QA', 'USA': 'US', 'Canada': 'CA',
+  'Ecuador': 'EC', 'Peru': 'PE', 'Paraguay': 'PY', 'Bolivia': 'BO',
+  'Venezuela': 'VE', 'Costa Rica': 'CR', 'Panama': 'PA', 'Honduras': 'HN',
+  'Russia': 'RU', 'Ukraine': 'UA', 'Scotland': 'GB-SCT', 'Wales': 'GB-WLS',
+  'Ireland': 'IE', 'Northern Ireland': 'GB-NIR',
+};
+
+function nationalityFlag(nat) {
+  if (!nat) return '';
+  const iso = NATIONALITY_ISO[nat];
+  if (!iso) return '';
+  if (iso.includes('-')) return '';
+  const flag = iso.toUpperCase().split('').map(c =>
+    String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))
+  ).join('');
+  return flag;
+}
+
 // ─── Competição selecionada ───────────────────────────────────────────────────
 let competitions = [];
 let currentCompetition = null;
@@ -333,7 +363,7 @@ function renderScorers(scorers) {
           ${rankContent}
           <div class="scorer-player">
             <span class="scorer-name">${s.player.name}</span>
-            <span class="scorer-nat">${s.player.nationality || ''}</span>
+            <span class="scorer-nat" title="${s.player.nationality || ''}">${nationalityFlag(s.player.nationality) || s.player.nationality || ''}</span>
           </div>
           <div class="scorer-team">
             ${crestImg(s.team.crest, s.team.tla)}
