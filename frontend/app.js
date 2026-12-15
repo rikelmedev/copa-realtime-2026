@@ -726,73 +726,38 @@ async function openMatchModal(matchId) {
     const awayYellow   = awayBookings.filter((b) => b.card === 'YELLOW_CARD').length;
     const awayRed      = awayBookings.filter((b) => b.card === 'RED_CARD').length;
 
-    function goalItem(g) {
-      const extra = g.type === 'PENALTY' ? ' (P)' : g.type === 'OWN_GOAL' ? ' (CG)' : '';
-      return `<div class="mg-item">
-        <span class="mg-name">${g.scorer?.name || 'Gol'}${extra}</span>
-        <span class="mg-min">${g.minute}'</span>
-        ${g.assist?.name ? `<span class="mg-assist">Ass: ${g.assist.name}</span>` : ''}
+    const timelineEvents = [
+      ...goals.map(g => ({ minute: g.minute, side: isHome(g) ? 'home' : 'away',
+        type: 'goal', label: g.scorer?.name || 'Gol',
+        sub: g.type === 'PENALTY' ? 'Pênalti' : g.type === 'OWN_GOAL' ? 'Gol contra' : (g.assist?.name ? `Ass: ${g.assist.name}` : ''),
+        icon: g.type === 'OWN_GOAL' ? '⚽' : '⚽' })),
+      ...bookings.map(b => ({ minute: b.minute, side: isHome(b) ? 'home' : 'away',
+        type: 'card', label: b.player?.name || '—', sub: '',
+        icon: b.card === 'RED_CARD' ? '🟥' : '🟨' })),
+      ...subs.map(s => ({ minute: s.minute, side: isHome(s) ? 'home' : 'away',
+        type: 'sub', label: s.playerIn?.name || '—', sub: `↑ ${s.playerOut?.name || '—'}`,
+        icon: '🔄' })),
+    ].sort((a, b) => (a.minute || 0) - (b.minute || 0));
+
+    function timelineItem(e) {
+      const isAway = e.side === 'away';
+      return `<div class="tl-row ${isAway ? 'tl-row--away' : ''}">
+        <div class="tl-home">${!isAway ? `<span class="tl-name">${e.label}</span>${e.sub ? `<span class="tl-sub">${e.sub}</span>` : ''}` : ''}</div>
+        <div class="tl-min">${e.minute}'<span class="tl-icon">${e.icon}</span></div>
+        <div class="tl-away">${isAway ? `<span class="tl-name">${e.label}</span>${e.sub ? `<span class="tl-sub">${e.sub}</span>` : ''}` : ''}</div>
       </div>`;
     }
 
     content.innerHTML = buildModalHead(m) + `
-      ${goals.length ? `
+      ${timelineEvents.length ? `
       <div class="md-section">
-        <div class="md-section-title">⚽ Gols</div>
-        <div class="md-goals">
-          <div class="md-goals-col">${homeGoals.map(goalItem).join('') || '<span class="md-none">—</span>'}</div>
-          <div class="md-goals-sep"></div>
-          <div class="md-goals-col md-goals-col--away">${awayGoals.map(goalItem).join('') || '<span class="md-none">—</span>'}</div>
+        <div class="md-section-title">Linha do Tempo</div>
+        <div class="md-timeline">
+          <div class="tl-header"><span>${m.homeTeam?.shortName || ''}</span><span></span><span>${m.awayTeam?.shortName || ''}</span></div>
+          ${timelineEvents.map(timelineItem).join('')}
         </div>
       </div>` : ''}
 
-      ${bookings.length ? `
-      <div class="md-section">
-        <div class="md-section-title">🟨 Cartões</div>
-        <div class="md-cards-summary">
-          <div class="md-cards-team">
-            <span>${homeYellow > 0 ? `🟨 ×${homeYellow}` : ''} ${homeRed > 0 ? `🟥 ×${homeRed}` : ''}</span>
-            <div class="md-cards-list">${homeBookings.map((b) => `
-              <div class="md-card-item">
-                <span>${b.card === 'RED_CARD' ? '🟥' : '🟨'}</span>
-                <span class="md-card-player">${b.player?.name || '—'}</span>
-                <span class="md-card-min">${b.minute}'</span>
-              </div>`).join('')}
-            </div>
-          </div>
-          <div class="md-cards-team md-cards-team--away">
-            <span>${awayYellow > 0 ? `🟨 ×${awayYellow}` : ''} ${awayRed > 0 ? `🟥 ×${awayRed}` : ''}</span>
-            <div class="md-cards-list">${awayBookings.map((b) => `
-              <div class="md-card-item">
-                <span>${b.card === 'RED_CARD' ? '🟥' : '🟨'}</span>
-                <span class="md-card-player">${b.player?.name || '—'}</span>
-                <span class="md-card-min">${b.minute}'</span>
-              </div>`).join('')}
-            </div>
-          </div>
-        </div>
-      </div>` : ''}
-
-      ${subs.length ? `
-      <div class="md-section">
-        <div class="md-section-title">🔄 Substituições</div>
-        <div class="md-subs">
-          <div class="md-subs-col">
-            ${homeSubs.map((s) => `<div class="md-sub-item">
-              <span class="md-sub-min">${s.minute}'</span>
-              <span class="md-sub-in">▲ ${s.playerIn?.name || '—'}</span>
-              <span class="md-sub-out">▼ ${s.playerOut?.name || '—'}</span>
-            </div>`).join('')}
-          </div>
-          <div class="md-subs-col md-subs-col--away">
-            ${awaySubs.map((s) => `<div class="md-sub-item">
-              <span class="md-sub-min">${s.minute}'</span>
-              <span class="md-sub-in">▲ ${s.playerIn?.name || '—'}</span>
-              <span class="md-sub-out">▼ ${s.playerOut?.name || '—'}</span>
-            </div>`).join('')}
-          </div>
-        </div>
-      </div>` : ''}
     `;
   } catch (err) {
     const base = cached ? buildModalHead(cached) : '';

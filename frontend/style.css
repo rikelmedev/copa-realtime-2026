@@ -1833,65 +1833,64 @@ img { display: inline-block; vertical-align: middle; }
   border-top: none;
 }
 
-/* Goals */
-.md-goals {
+/* Timeline */
+.md-timeline { display: flex; flex-direction: column; gap: 0; }
+
+.tl-header {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 0.5rem;
+  grid-template-columns: 1fr 56px 1fr;
+  padding: 0.3rem 0 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.25rem;
 }
 
-.md-goals-sep { background: var(--border); }
+.tl-header span:last-child { text-align: right; }
 
-.md-goals-col { display: flex; flex-direction: column; gap: 0.4rem; }
-.md-goals-col--away { align-items: flex-end; text-align: right; }
+.tl-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  gap: 0.25rem;
+}
 
-.mg-item {
+.tl-row:last-child { border-bottom: none; }
+
+.tl-min {
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
+  align-items: center;
+  font-family: var(--font-score);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-3);
+  line-height: 1;
+  gap: 2px;
 }
 
-.mg-name {
-  font-size: 0.85rem;
+.tl-icon { font-size: 0.9rem; }
+
+.tl-home { display: flex; flex-direction: column; gap: 1px; }
+.tl-away { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 1px; }
+
+.tl-name {
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-1);
 }
 
-.mg-min {
-  font-size: 0.7rem;
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.mg-assist {
+.tl-sub {
   font-size: 0.65rem;
   color: var(--text-3);
 }
 
 .md-none { color: var(--text-3); font-size: 0.8rem; }
-
-/* Cards */
-.md-cards-summary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.md-cards-team { display: flex; flex-direction: column; gap: 0.4rem; }
-.md-cards-team > span { font-size: 0.85rem; font-weight: 700; }
-.md-cards-team--away { align-items: flex-end; text-align: right; }
-
-.md-cards-list { display: flex; flex-direction: column; gap: 0.3rem; }
-
-.md-card-item {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-}
-
-.md-card-player { color: var(--text-1); font-weight: 500; }
-.md-card-min    { color: var(--text-3); font-size: 0.68rem; }
 
 /* Subs */
 .md-subs {
