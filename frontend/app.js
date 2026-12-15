@@ -125,19 +125,20 @@ const COMP_COLORS = {
   2152: '#f5c518',  // Libertadores — ouro
 };
 
-function renderCompetitionPicker() {
+function renderCompetitionPicker(liveCountMap = {}) {
   const el = document.getElementById('competitionPicker');
   if (!el || !competitions.length) return;
   el.innerHTML = competitions.map((c) => {
     const color = COMP_COLORS[c.id] || '#3b82f6';
     const icon  = COMP_ICONS[c.id] || '⚽';
     const isActive = currentCompetition?.id === c.id;
+    const liveCount = liveCountMap[c.id] || 0;
     return `
       <button
         class="comp-pill ${isActive ? 'comp-pill--active' : ''}"
         style="--comp-color:${color}"
         onclick="selectCompetition(${c.id})"
-      ><span class="comp-pill__icon">${icon}</span>${c.short || c.name}</button>`;
+      ><span class="comp-pill__icon">${icon}</span>${c.short || c.name}${liveCount > 0 ? `<span class="comp-pill__live">${liveCount}</span>` : ''}</button>`;
   }).join('');
 }
 
@@ -649,6 +650,17 @@ async function loadAll() {
     renderHero(liveData, allData);
     renderStats(allData);
     renderLiveMatches(liveData, allData);
+
+    // Atualiza badge ao vivo em todas as competições em background
+    const liveCountMap = { [currentCompetition.id]: liveData.length };
+    renderCompetitionPicker(liveCountMap);
+    const otherComps = competitions.filter(c => c.id !== currentCompetition?.id);
+    Promise.allSettled(otherComps.map(c =>
+      fetchAPI(`/api/live?competition=${c.id}`).then(d => ({ id: c.id, count: d.length }))
+    )).then(results => {
+      results.forEach(r => { if (r.status === 'fulfilled') liveCountMap[r.value.id] = r.value.count; });
+      renderCompetitionPicker(liveCountMap);
+    });
 
     const now = new Date();
     const todayGames = allData.filter((m) => isToday(m.utcDate));

@@ -279,6 +279,19 @@ img { display: inline-block; vertical-align: middle; }
   font-size: 0.95rem;
   line-height: 1;
 }
+
+.comp-pill__live {
+  background: var(--live);
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  border-radius: 20px;
+  padding: 0.1rem 0.35rem;
+  line-height: 1.4;
+  min-width: 1rem;
+  text-align: center;
+  animation: pulse 1.4s ease-in-out infinite;
+}
 .comp-pill:hover {
   background: color-mix(in srgb, var(--comp-color) 10%, var(--surface-2));
   border-color: color-mix(in srgb, var(--comp-color) 30%, transparent);
