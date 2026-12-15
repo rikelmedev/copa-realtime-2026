@@ -395,7 +395,27 @@ function renderScorers(scorers) {
     return;
   }
 
+  const top = scorers[0];
+  const topGoals = top?.goals ?? top?.numberOfGoals ?? 0;
+  const topFlag = nationalityFlag(top?.player?.nationality) || '';
+
   el.innerHTML = `
+    ${top ? `
+    <div class="scorer-hero anim-fade-up">
+      <div class="scorer-hero__rank">🥇</div>
+      <div class="scorer-hero__info">
+        <span class="scorer-hero__name">${top.player.name}</span>
+        <span class="scorer-hero__nat">${topFlag} ${top.player.nationality || ''}</span>
+      </div>
+      <div class="scorer-hero__team">
+        ${crestImg(top.team.crest, top.team.tla)}
+        <span>${top.team.shortName || top.team.tla}</span>
+      </div>
+      <div class="scorer-hero__goals">
+        <span class="scorer-hero__num">${topGoals}</span>
+        <span class="scorer-hero__lbl">gols</span>
+      </div>
+    </div>` : ''}
     <div class="scorers-table">
       <div class="scorers-head">
         <span>#</span>

@@ -1471,6 +1471,74 @@ img { display: inline-block; vertical-align: middle; }
 
 .site-footer__update:empty { display: none; }
 
+/* ─── Scorer Hero ───────────────────────────────────────────────────────────── */
+.scorer-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 10%, var(--surface-1)) 0%, var(--surface-1) 70%);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--border));
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+
+.scorer-hero__rank { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+
+.scorer-hero__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.scorer-hero__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scorer-hero__nat {
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.scorer-hero__team {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.scorer-hero__goals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.scorer-hero__num {
+  font-family: var(--font-score);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.scorer-hero__lbl {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
 /* ─── Scorers ──────────────────────────────────────────────────────────────── */
 .scorers-container {
   background: var(--surface-1);
