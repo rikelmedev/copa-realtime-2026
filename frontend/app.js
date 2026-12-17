@@ -140,6 +140,16 @@ function renderCompetitionPicker(liveCountMap = {}) {
         onclick="selectCompetition(${c.id})"
       ><span class="comp-pill__icon">${icon}</span>${c.short || c.name}${liveCount > 0 ? `<span class="comp-pill__live">${liveCount}</span>` : ''}</button>`;
   }).join('');
+  scrollActiveCompIntoView(el);
+}
+
+function scrollActiveCompIntoView(picker) {
+  requestAnimationFrame(() => {
+    const active = picker.querySelector('.comp-pill--active');
+    if (!active) return;
+    const targetScroll = active.offsetLeft - picker.offsetWidth / 2 + active.offsetWidth / 2;
+    picker.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+  });
 }
 
 function selectCompetition(id) {
