@@ -353,6 +353,13 @@ img { display: inline-block; vertical-align: middle; }
   max-width: 900px;
   margin: 0 auto;
   padding: 1.5rem;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.main-content.comp-switching {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
 }
 
 /* ─── Section ──────────────────────────────────────────────────────────────── */

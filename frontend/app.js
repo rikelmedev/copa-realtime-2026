@@ -153,9 +153,21 @@ function scrollActiveCompIntoView(picker) {
 }
 
 function selectCompetition(id) {
+  if (currentCompetition?.id === id) return;
   currentCompetition = competitions.find((c) => c.id === id) || competitions[0];
   renderCompetitionPicker();
-  loadAll();
+  const main = document.querySelector('.main-content');
+  if (main) {
+    main.classList.add('comp-switching');
+    setTimeout(() => {
+      loadAll().finally(() => {
+        main.classList.remove('comp-switching');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }, 180);
+  } else {
+    loadAll();
+  }
 }
 
 // ─── Live Matches ─────────────────────────────────────────────────────────────
