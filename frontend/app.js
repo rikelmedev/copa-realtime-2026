@@ -92,7 +92,7 @@ function statusLabel(status, minute) {
 
 function crestImg(url, alt) {
   if (!url) return `<span class="crest-placeholder">${(alt || '?').slice(0,3)}</span>`;
-  return `<img class="crest" src="${url}" alt="${alt}" onerror="this.outerHTML='<span class=crest-placeholder>${(alt||'?').slice(0,3)}</span>'" />`;
+  return `<img class="crest" src="${url}" alt="${alt}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=crest-placeholder>${(alt||'?').slice(0,3)}</span>'" />`;
 }
 
 // ─── Fetch ────────────────────────────────────────────────────────────────────
