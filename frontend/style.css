@@ -652,12 +652,15 @@ img { display: inline-block; vertical-align: middle; }
 #hero { margin-bottom: 1.5rem; }
 
 .hero {
+  --hero-color: #3b82f6;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface-1);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--hero-color) 8%, var(--surface-1)) 0%,
+    var(--surface-1) 55%);
   position: relative;
-  transition: box-shadow 0.4s ease;
+  transition: box-shadow 0.4s ease, background 0.5s ease;
 }
 
 .hero--live {
@@ -669,7 +672,7 @@ img { display: inline-block; vertical-align: middle; }
 }
 
 .hero--upcoming {
-  border-color: rgba(200,164,50,0.25);
+  border-color: color-mix(in srgb, var(--hero-color) 25%, transparent);
   box-shadow: 0 8px 32px rgba(0,0,0,0.35);
 }
 

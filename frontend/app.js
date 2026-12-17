@@ -501,8 +501,10 @@ function renderHero(liveMatches, allMatches) {
   const isLive = mode === 'live';
   const stage = stageLabel(match.stage);
 
+  const heroColor = COMP_COLORS[currentCompetition?.id] || '#3b82f6';
+
   el.innerHTML = `
-    <div class="hero ${isLive ? 'hero--live' : 'hero--upcoming'}">
+    <div class="hero ${isLive ? 'hero--live' : 'hero--upcoming'}" style="--hero-color:${heroColor}">
       ${match.homeTeam?.crest ? `<div class="hero__crest-bleed hero__crest-bleed--home" style="background-image:url('${match.homeTeam.crest}')"></div>` : ''}
       ${match.awayTeam?.crest ? `<div class="hero__crest-bleed hero__crest-bleed--away" style="background-image:url('${match.awayTeam.crest}')"></div>` : ''}
       <div class="hero__banner">
