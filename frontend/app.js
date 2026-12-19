@@ -507,12 +507,38 @@ function renderStats(allData) {
     if (m.awayTeam?.name) teams.add(m.awayTeam.name);
   });
 
+  const values = [played, goals, avg, teams.size];
+  const signature = `${currentCompetition?.id}:${values.join('|')}`;
+  const changed = signature !== lastStatsSignature;
+  lastStatsSignature = signature;
+
   el.innerHTML = `
     <div class="stats-bar__item"><span class="stats-bar__num">${played}</span><span class="stats-bar__lbl">Partidas</span></div>
     <div class="stats-bar__item"><span class="stats-bar__num">${goals}</span><span class="stats-bar__lbl">Gols</span></div>
     <div class="stats-bar__item"><span class="stats-bar__num">${avg}</span><span class="stats-bar__lbl">Média/jogo</span></div>
     <div class="stats-bar__item"><span class="stats-bar__num">${teams.size}</span><span class="stats-bar__lbl">Seleções</span></div>
   `;
+
+  if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.querySelectorAll('.stats-bar__num').forEach((numEl, i) => animateCount(numEl, values[i]));
+  }
+}
+
+let lastStatsSignature = '';
+
+function animateCount(el, target, duration = 700) {
+  const end = parseFloat(target);
+  if (Number.isNaN(end)) return;
+  const decimals = String(target).includes('.') ? 1 : 0;
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = (end * eased).toFixed(decimals);
+    if (t < 1) requestAnimationFrame(frame);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(frame);
 }
 
 // ─── Hero Card ────────────────────────────────────────────────────────────────
