@@ -70,6 +70,17 @@ function isToday(utcDate) {
   return d.toLocaleDateString('pt-BR') === now.toLocaleDateString('pt-BR');
 }
 
+function relativeDayLabel(utcDate) {
+  const tz = 'America/Sao_Paulo';
+  const key = (d) => d.toLocaleDateString('en-CA', { timeZone: tz });
+  const target = key(new Date(utcDate));
+  const now = new Date();
+  if (target === key(now)) return 'Hoje';
+  if (target === key(new Date(now.getTime() + 86400000))) return 'Amanhã';
+  if (target === key(new Date(now.getTime() - 86400000))) return 'Ontem';
+  return '';
+}
+
 function stageLabel(stage) {
   const map = {
     GROUP_STAGE: 'Fase de Grupos', ROUND_OF_16: 'Oitavas de Final',
@@ -301,7 +312,7 @@ function renderSchedule(matches, containerId) {
   el.innerHTML = Object.entries(grouped).map(([date, games]) => `
     <div class="schedule-group">
       <div class="schedule-group__date">
-        <span>${date}</span>
+        <span>${date}${relativeDayLabel(games[0].utcDate) ? ` <em class="schedule-group__rel${relativeDayLabel(games[0].utcDate) === 'Hoje' ? ' schedule-group__rel--today' : ''}">${relativeDayLabel(games[0].utcDate)}</em>` : ''}</span>
         <span class="schedule-group__count">${games.length} jogo${games.length !== 1 ? 's' : ''}</span>
       </div>
       ${games.map((m) => {
