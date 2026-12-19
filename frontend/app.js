@@ -256,7 +256,7 @@ function renderLiveMatches(matches, allMatches = []) {
     const a = m.score?.fullTime?.away ?? m.score?.halfTime?.away ?? 0;
     const min = m.minute || '';
     return `
-      <div class="match-card match-card--live schedule-item--clickable" data-id="${m.id}" onclick="openMatchModal(${m.id})">
+      <div class="match-card match-card--live schedule-item--clickable" data-id="${m.id}" onclick="openMatchModal(${m.id})" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal(${m.id})}">
         <div class="match-card__header">
           <span class="match-card__status--live"><span class="live-dot"></span> ${statusLabel(m.status, min)}</span>
           <span class="match-card__venue">${m.venue || ''}</span>
@@ -317,7 +317,7 @@ function renderSchedule(matches, containerId) {
         const homeWon = finished && winner === 'HOME_TEAM';
         const awayWon = finished && winner === 'AWAY_TEAM';
         return `
-          <div class="schedule-item anim-fade-up ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})"` : ''}>
+          <div class="schedule-item anim-fade-up ${live ? 'schedule-item--live' : ''} ${finished || live ? 'schedule-item--clickable' : ''} ${isFavMatch(m) ? 'schedule-item--fav' : ''}" ${finished || live ? `onclick="openMatchModal(${m.id})" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal(${m.id})}"` : ''}>
             <div class="schedule-item__time">${live ? `<span class="live-dot"></span>` : ''}${formatTime(m.utcDate)}${isFavMatch(m) ? `<span class="fav-badge" title="Meu time">⭐</span>` : ''}</div>
             <div class="schedule-item__teams">
               <div class="schedule-item__team ${homeWon ? 'team--winner' : awayWon ? 'team--loser' : ''}">

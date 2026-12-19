@@ -2233,6 +2233,24 @@ body.modal-open { overflow: hidden; }
   .scorer-rank { font-size: 0.85rem; }
 }
 
+/* ─── Focus (teclado) ───────────────────────────────────────────────────────── */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible,
+.schedule-item--clickable:focus-visible,
+.match-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.comp-pill:focus-visible {
+  outline-color: var(--comp-color);
+  border-radius: 20px;
+}
+
+button:focus:not(:focus-visible) { outline: none; }
+
 /* ─── Reduced Motion ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
