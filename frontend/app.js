@@ -594,6 +594,11 @@ function renderHero(liveMatches, allMatches) {
                 <span class="${a < h ? 'hero__score--behind' : ''}">${a}</span>
               </div>
               ${match.minute ? `<div class="hero__minute">${match.minute}'</div>` : ''}
+              ${match.minute && parseInt(match.minute, 10) > 0 ? `
+              <div class="hero__progress" title="${match.minute}' de 90'">
+                <div class="hero__progress-fill" style="width:${Math.min(parseInt(match.minute, 10) / 90 * 100, 100)}%"></div>
+                <span class="hero__progress-mark"></span>
+              </div>` : ''}
             ` : `
               <div class="hero__vs">VS</div>
               <div class="hero__time">${formatTime(match.utcDate)}</div>

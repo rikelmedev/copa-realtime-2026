@@ -837,6 +837,32 @@ img { display: inline-block; vertical-align: middle; }
   animation: pulse 1.2s ease-in-out infinite;
 }
 
+.hero__progress {
+  position: relative;
+  width: 100%;
+  min-width: 120px;
+  height: 3px;
+  margin-top: 0.6rem;
+  background: var(--surface-2);
+  border-radius: 2px;
+}
+
+.hero__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,59,59,0.5), var(--live));
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+.hero__progress-mark {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 1px;
+  height: 7px;
+  background: var(--border-2);
+}
+
 .hero__vs {
   font-family: 'Oswald', sans-serif;
   font-size: 2rem;
