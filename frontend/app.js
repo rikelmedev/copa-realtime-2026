@@ -552,9 +552,9 @@ function renderHero(liveMatches, allMatches) {
           <div class="hero__center">
             ${isLive ? `
               <div class="hero__score">
-                <span>${h}</span>
+                <span class="${h < a ? 'hero__score--behind' : ''}">${h}</span>
                 <span class="hero__sep">:</span>
-                <span>${a}</span>
+                <span class="${a < h ? 'hero__score--behind' : ''}">${a}</span>
               </div>
               ${match.minute ? `<div class="hero__minute">${match.minute}'</div>` : ''}
             ` : `

@@ -803,6 +803,9 @@ img { display: inline-block; vertical-align: middle; }
   text-shadow: 0 0 60px rgba(255,59,59,0.3), 0 0 20px rgba(255,59,59,0.15);
 }
 
+.hero__score span { transition: color 0.3s ease, opacity 0.3s ease; }
+.hero__score .hero__score--behind { color: var(--text-3); opacity: 0.75; }
+
 .hero__sep {
   font-size: 2.6rem;
   color: var(--border-2);
