@@ -738,6 +738,7 @@ if (backToTopBtn) {
 }
 
 function dismissModal() {
+  document.body.classList.remove('modal-open');
   document.getElementById('matchModal').classList.remove('show');
   if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
 }
@@ -753,6 +754,7 @@ async function openMatchModal(matchId) {
   const modal = document.getElementById('matchModal');
   const content = document.getElementById('modalContent');
   modal.classList.add('show');
+  document.body.classList.add('modal-open');
 
   if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
 
