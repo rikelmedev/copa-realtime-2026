@@ -729,6 +729,14 @@ function closeModal(e) {
   if (e.target.id === 'matchModal') dismissModal();
 }
 
+const backToTopBtn = document.getElementById('backToTop');
+if (backToTopBtn) {
+  window.addEventListener('scroll', () => {
+    backToTopBtn.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+  backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
 function dismissModal() {
   document.getElementById('matchModal').classList.remove('show');
   if (modalRefreshInterval) { clearInterval(modalRefreshInterval); modalRefreshInterval = null; }
