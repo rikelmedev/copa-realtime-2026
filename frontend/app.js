@@ -575,7 +575,9 @@ function renderHero(liveMatches, allMatches) {
       ${match.awayTeam?.crest ? `<div class="hero__crest-bleed hero__crest-bleed--away" style="background-image:url('${match.awayTeam.crest}')"></div>` : ''}
       <div class="hero__banner">
         ${isLive
-          ? `<span class="live-dot"></span>&nbsp; AO VIVO · ${currentCompetition?.name || ''}`
+          ? (match.status === 'PAUSED'
+              ? `<span class="hero__halftime">⏸ INTERVALO</span>&nbsp; · ${currentCompetition?.name || ''}`
+              : `<span class="live-dot"></span>&nbsp; AO VIVO · ${currentCompetition?.name || ''}`)
           : `${currentCompetition?.name || ''}${stage ? ' · ' + stage : ''}`}
       </div>
       <div class="hero__inner">
@@ -593,8 +595,10 @@ function renderHero(liveMatches, allMatches) {
                 <span class="hero__sep">:</span>
                 <span class="${a < h ? 'hero__score--behind' : ''}">${a}</span>
               </div>
-              ${match.minute ? `<div class="hero__minute">${match.minute}'</div>` : ''}
-              ${match.minute && parseInt(match.minute, 10) > 0 ? `
+              ${match.status === 'PAUSED'
+                ? '<div class="hero__minute hero__minute--paused">Intervalo</div>'
+                : match.minute ? `<div class="hero__minute">${match.minute}'</div>` : ''}
+              ${match.status !== 'PAUSED' && match.minute && parseInt(match.minute, 10) > 0 ? `
               <div class="hero__progress" title="${match.minute}' de 90'">
                 <div class="hero__progress-fill" style="width:${Math.min(parseInt(match.minute, 10) / 90 * 100, 100)}%"></div>
                 <span class="hero__progress-mark"></span>

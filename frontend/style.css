@@ -837,6 +837,15 @@ img { display: inline-block; vertical-align: middle; }
   animation: pulse 1.2s ease-in-out infinite;
 }
 
+.hero__halftime { color: #C8A432; }
+
+.hero__minute--paused {
+  color: #C8A432;
+  background: rgba(200,164,50,0.1);
+  border-color: rgba(200,164,50,0.3);
+}
+.hero__minute--paused::before { display: none; }
+
 .hero__progress {
   position: relative;
   width: 100%;
