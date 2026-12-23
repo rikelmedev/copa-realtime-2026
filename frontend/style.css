@@ -1266,6 +1266,13 @@ img { display: inline-block; vertical-align: middle; }
   border-radius: 4px;
 }
 
+.schedule-item__soon {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #22C55E;
+  white-space: nowrap;
+}
+
 .schedule-item__group--rd {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);

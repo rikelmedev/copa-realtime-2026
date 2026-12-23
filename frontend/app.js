@@ -81,6 +81,15 @@ function relativeDayLabel(utcDate) {
   return '';
 }
 
+function startsSoonLabel(m) {
+  if (m.status !== 'TIMED' && m.status !== 'SCHEDULED') return '';
+  const min = Math.ceil((new Date(m.utcDate) - Date.now()) / 60000);
+  if (min <= 0 || min > 180) return '';
+  if (min < 60) return `Em ${min} min`;
+  const rest = min % 60;
+  return `Em ${Math.floor(min / 60)}h${rest ? String(rest).padStart(2, '0') : ''}`;
+}
+
 function stageLabel(stage) {
   const map = {
     GROUP_STAGE: 'Fase de Grupos', ROUND_OF_16: 'Oitavas de Final',
@@ -345,7 +354,7 @@ function renderSchedule(matches, containerId) {
             </div>
             <div class="schedule-item__right">
               ${groupLabel ? `<span class="schedule-item__group${!stageLabel && m.matchday ? ' schedule-item__group--rd' : ''}">${groupLabel}</span>` : ''}
-              <span class="schedule-item__status ${statusCls}">${statusLabel(m.status, m.minute)}</span>
+              ${startsSoonLabel(m) ? `<span class="schedule-item__soon">${startsSoonLabel(m)}</span>` : `<span class="schedule-item__status ${statusCls}">${statusLabel(m.status, m.minute)}</span>`}
             </div>
           </div>`;
       }).join('')}
