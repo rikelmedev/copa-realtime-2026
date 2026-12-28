@@ -1374,6 +1374,12 @@ img { display: inline-block; vertical-align: middle; }
   border-left: 4px solid rgba(239, 68, 68, 0.35);
 }
 
+.standings-table tbody tr.tr--neutral {
+  border-left: 4px solid transparent;
+}
+
+.standings-legend:empty { display: none; }
+
 .th-form, .td-form { text-align: left !important; padding-left: 0.6rem !important; }
 
 .form-dots {

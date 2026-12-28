@@ -368,6 +368,30 @@ function renderForm(form) {
   ).join('')}</span>`;
 }
 
+// Faixas de classificação por competição: [posição inicial, posição final, classe, cor, legenda]
+const STANDINGS_ZONES = {
+  2001: [ // Champions League (fase de liga)
+    [1, 8, 'tr--qualified', '#22C55E', 'Oitavas de final'],
+    [9, 24, 'tr--maybe', '#C8A432', 'Playoffs'],
+    [25, 36, 'tr--eliminated', '#EF4444', 'Eliminado'],
+  ],
+  2021: [ // Premier League
+    [1, 4, 'tr--qualified', '#22C55E', 'Champions League'],
+    [5, 5, 'tr--maybe', '#C8A432', 'Europa League'],
+    [18, 20, 'tr--eliminated', '#EF4444', 'Rebaixamento'],
+  ],
+  2013: [ // Brasileirão
+    [1, 4, 'tr--qualified', '#22C55E', 'Libertadores'],
+    [5, 6, 'tr--maybe', '#C8A432', 'Pré-Libertadores'],
+    [17, 20, 'tr--eliminated', '#EF4444', 'Rebaixamento'],
+  ],
+  2152: [ // Libertadores (fase de grupos)
+    [1, 2, 'tr--qualified', '#22C55E', 'Oitavas de final'],
+    [3, 3, 'tr--maybe', '#C8A432', 'Sul-Americana'],
+    [4, 4, 'tr--eliminated', '#EF4444', 'Eliminado'],
+  ],
+};
+
 // ─── Standings ────────────────────────────────────────────────────────────────
 function renderStandings(standings) {
   const el = document.getElementById('standings');
@@ -402,7 +426,8 @@ function renderStandings(standings) {
           </thead>
           <tbody>
             ${group.table.map((row) => {
-                const zoneCls = row.position <= 2 ? 'tr--qualified' : row.position === 3 ? 'tr--maybe' : 'tr--eliminated';
+                const zone = (STANDINGS_ZONES[currentCompetition?.id] || []).find(([from, to]) => row.position >= from && row.position <= to);
+                const zoneCls = zone ? zone[2] : 'tr--neutral';
                 const isFav = favTeam && row.team.tla === favTeam.tla;
                 return `
               <tr class="${zoneCls}${isFav ? ' tr--fav' : ''}">
@@ -427,11 +452,9 @@ function renderStandings(standings) {
               }).join('')}
           </tbody>
         </table>
-        <div class="standings-legend">
-          <div class="standings-legend__item"><div class="standings-legend__dot" style="background:#22C55E"></div>Classificado às oitavas</div>
-          <div class="standings-legend__item"><div class="standings-legend__dot" style="background:#C8A432"></div>Possível classificação (melhor 3º)</div>
-          <div class="standings-legend__item"><div class="standings-legend__dot" style="background:#EF4444"></div>Eliminado</div>
-        </div>
+        <div class="standings-legend">${(STANDINGS_ZONES[currentCompetition?.id] || []).map(([, , , color, label]) =>
+          `<div class="standings-legend__item"><div class="standings-legend__dot" style="background:${color}"></div>${label}</div>`
+        ).join('')}</div>
       </div>`;
   }).join('');
 }
