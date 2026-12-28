@@ -5,7 +5,7 @@ const DEFAULT_COMPETITION = parseInt(process.env.COMPETITION_ID || '2001', 10);
 
 const COMPETITIONS = [
   { id: 2001, name: 'Champions League', short: 'UCL' },
-  { id: 2002, name: 'Europa League',    short: 'UEL' },
+  { id: 2002, name: 'Bundesliga',       short: 'BL'  },
   { id: 2021, name: 'Premier League',   short: 'PL'  },
   { id: 2013, name: 'Brasileirão',      short: 'BSA' },
   { id: 2152, name: 'Libertadores',     short: 'CLI' },

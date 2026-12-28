@@ -131,7 +131,7 @@ function apiPath(path) {
 // ─── Seletor de Competição ───────────────────────────────────────────────────
 const COMP_ICONS = {
   2001: '🏆',  // Champions League
-  2002: '🟠',  // Europa League
+  2002: '🇩🇪',  // Bundesliga
   2021: '🦁',  // Premier League
   2013: '🇧🇷', // Brasileirão
   2152: '🌎',  // Libertadores
@@ -139,7 +139,7 @@ const COMP_ICONS = {
 
 const COMP_COLORS = {
   2001: '#4d9fff',  // Champions League — azul UEFA
-  2002: '#ff7a1a',  // Europa League — laranja
+  2002: '#ff7a1a',  // Bundesliga — laranja
   2021: '#b44fff',  // Premier League — roxo
   2013: '#22c55e',  // Brasileirão — verde
   2152: '#f5c518',  // Libertadores — ouro
@@ -374,6 +374,12 @@ const STANDINGS_ZONES = {
     [1, 8, 'tr--qualified', '#22C55E', 'Oitavas de final'],
     [9, 24, 'tr--maybe', '#C8A432', 'Playoffs'],
     [25, 36, 'tr--eliminated', '#EF4444', 'Eliminado'],
+  ],
+  2002: [ // Bundesliga
+    [1, 4, 'tr--qualified', '#22C55E', 'Champions League'],
+    [5, 5, 'tr--maybe', '#C8A432', 'Europa League'],
+    [16, 16, 'tr--maybe', '#C8A432', 'Playoff de rebaixamento'],
+    [17, 18, 'tr--eliminated', '#EF4444', 'Rebaixamento'],
   ],
   2021: [ // Premier League
     [1, 4, 'tr--qualified', '#22C55E', 'Champions League'],
@@ -1182,7 +1188,7 @@ renderSkeletons();
   } catch {
     competitions = [
       { id: 2001, name: 'Champions League', short: 'UCL' },
-      { id: 2002, name: 'Europa League',    short: 'UEL' },
+      { id: 2002, name: 'Bundesliga',       short: 'BL'  },
       { id: 2021, name: 'Premier League',   short: 'PL'  },
       { id: 2013, name: 'Brasileirão',      short: 'BSA' },
       { id: 2152, name: 'Libertadores',     short: 'CLI' },
