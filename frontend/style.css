@@ -1578,6 +1578,8 @@ img { display: inline-block; vertical-align: middle; }
 
 .back-to-top:hover { border-color: var(--gold); }
 
+.site-footer { padding-right: 5rem !important; }
+
 /* ─── Site Footer ───────────────────────────────────────────────────────────── */
 .site-footer {
   padding: 1rem 1.5rem;

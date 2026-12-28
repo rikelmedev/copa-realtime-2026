@@ -892,7 +892,7 @@ async function openMatchModal(matchId) {
         type: 'card', label: b.player?.name || '—', sub: '',
         icon: b.card === 'RED_CARD' ? '🟥' : '🟨' })),
       ...subs.map(s => ({ minute: s.minute, side: isHome(s) ? 'home' : 'away',
-        type: 'sub', label: s.playerIn?.name || '—', sub: `↑ ${s.playerOut?.name || '—'}`,
+        type: 'sub', label: s.playerIn?.name || '—', sub: `↓ ${s.playerOut?.name || '—'}`,
         icon: '🔄' })),
     ].sort((a, b) => (a.minute || 0) - (b.minute || 0));
 
