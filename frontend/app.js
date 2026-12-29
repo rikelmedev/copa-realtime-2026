@@ -410,7 +410,8 @@ function renderStandings(standings) {
   el.innerHTML = standings.map((group, i) => {
     const title = group.group
       ? `Grupo ${group.group.split(/[_\s]/).pop()}`
-      : group.stage || 'Classificação';
+      : ['REGULAR_SEASON', 'LEAGUE_STAGE'].includes(group.stage) ? 'Classificação'
+      : stageLabel(group.stage) || 'Classificação';
     return `
       <div class="standings-group anim-fade-up" style="animation-delay:${i * 0.08}s">
         <div class="standings-group__title">${title}</div>
