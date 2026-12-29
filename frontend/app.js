@@ -293,9 +293,9 @@ function renderLiveMatches(matches, allMatches = []) {
             <span class="match-card__score" id="sa-${m.id}">${a}</span>
           </div>
           <div class="match-card__team match-card__team--away">
-            <span class="match-card__fullname">${m.awayTeam.shortName || m.awayTeam.name}</span>
-            <span class="match-card__tla">${m.awayTeam.tla}</span>
             ${crestImg(m.awayTeam.crest, m.awayTeam.tla)}
+            <span class="match-card__tla">${m.awayTeam.tla}</span>
+            <span class="match-card__fullname">${m.awayTeam.shortName || m.awayTeam.name}</span>
           </div>
         </div>
       </div>`;
