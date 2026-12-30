@@ -3,7 +3,7 @@ const WS_URL = window.location.hostname !== 'localhost'
   ? 'https://impartial-gratitude-production-3dfe.up.railway.app'
   : 'http://localhost:3001';
 
-// ─── Flag emoji ───────────────────────────────────────────────────────────────
+// ─── Nacionalidade ───────────────────────────────────────────────────────────────
 const NATIONALITY_ISO = {
   'Brazil': 'BR', 'Argentina': 'AR', 'France': 'FR', 'England': 'GB-ENG',
   'Spain': 'ES', 'Germany': 'DE', 'Portugal': 'PT', 'Netherlands': 'NL',
@@ -22,15 +22,13 @@ const NATIONALITY_ISO = {
   'Ireland': 'IE', 'Northern Ireland': 'GB-NIR',
 };
 
-function nationalityFlag(nat) {
-  if (!nat) return '';
+const regionNames = new Intl.DisplayNames(['pt-BR'], { type: 'region' });
+const UK_NAMES = { 'GB-ENG': 'Inglaterra', 'GB-SCT': 'Escócia', 'GB-WLS': 'País de Gales', 'GB-NIR': 'Irlanda do Norte' };
+
+function nationalityName(nat) {
   const iso = NATIONALITY_ISO[nat];
-  if (!iso) return '';
-  if (iso.includes('-')) return '';
-  const flag = iso.toUpperCase().split('').map(c =>
-    String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))
-  ).join('');
-  return flag;
+  if (!iso) return nat || '';
+  return UK_NAMES[iso] || regionNames.of(iso);
 }
 
 // ─── Competição selecionada ───────────────────────────────────────────────────
@@ -131,9 +129,9 @@ function apiPath(path) {
 // ─── Seletor de Competição ───────────────────────────────────────────────────
 const COMP_ICONS = {
   2001: '🏆',  // Champions League
-  2002: '🇩🇪',  // Bundesliga
+  2002: '🦅',  // Bundesliga
   2021: '🦁',  // Premier League
-  2013: '🇧🇷', // Brasileirão
+  2013: '🌴', // Brasileirão
   2152: '🌎',  // Libertadores
 };
 
@@ -477,7 +475,7 @@ function renderScorers(scorers) {
 
   const top = scorers[0];
   const topGoals = top?.goals ?? top?.numberOfGoals ?? 0;
-  const topFlag = nationalityFlag(top?.player?.nationality) || '';
+  const topNat = nationalityName(top?.player?.nationality);
 
   el.innerHTML = `
     ${top ? `
@@ -485,7 +483,7 @@ function renderScorers(scorers) {
       <div class="scorer-hero__rank">🥇</div>
       <div class="scorer-hero__info">
         <span class="scorer-hero__name">${top.player.name}</span>
-        <span class="scorer-hero__nat">${topFlag} ${top.player.nationality || ''}</span>
+        <span class="scorer-hero__nat">${topNat}</span>
       </div>
       <div class="scorer-hero__team">
         ${crestImg(top.team.crest, top.team.tla)}
@@ -515,7 +513,7 @@ function renderScorers(scorers) {
           ${rankContent}
           <div class="scorer-player">
             <span class="scorer-name">${s.player.name}</span>
-            <span class="scorer-nat" title="${s.player.nationality || ''}">${nationalityFlag(s.player.nationality) || s.player.nationality || ''}</span>
+            <span class="scorer-nat">${nationalityName(s.player.nationality)}</span>
           </div>
           <div class="scorer-team">
             ${crestImg(s.team.crest, s.team.tla)}

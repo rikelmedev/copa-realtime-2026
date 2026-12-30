@@ -1741,8 +1741,7 @@ img { display: inline-block; vertical-align: middle; }
 }
 
 .scorer-nat {
-  font-size: 0.85rem;
-  line-height: 1;
+  font-size: 0.68rem;
   color: var(--text-3);
 }
 
