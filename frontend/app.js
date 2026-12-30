@@ -500,7 +500,7 @@ function renderScorers(scorers) {
       <div class="scorers-head">
         <span>#</span>
         <span class="sh-player">Jogador</span>
-        <span class="sh-team">Seleção</span>
+        <span class="sh-team">Time</span>
         <span title="Gols">⚽</span>
         <span title="Assistências">🅰️</span>
         <span title="Pênaltis">P</span>
@@ -555,7 +555,7 @@ function renderStats(allData) {
     <div class="stats-bar__item"><span class="stats-bar__num">${played}</span><span class="stats-bar__lbl">Partidas</span></div>
     <div class="stats-bar__item"><span class="stats-bar__num">${goals}</span><span class="stats-bar__lbl">Gols</span></div>
     <div class="stats-bar__item"><span class="stats-bar__num">${avg}</span><span class="stats-bar__lbl">Média/jogo</span></div>
-    <div class="stats-bar__item"><span class="stats-bar__num">${teams.size}</span><span class="stats-bar__lbl">Seleções</span></div>
+    <div class="stats-bar__item"><span class="stats-bar__num">${teams.size}</span><span class="stats-bar__lbl">Times</span></div>
   `;
 
   if (changed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
