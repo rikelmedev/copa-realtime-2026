@@ -2251,8 +2251,10 @@ body.modal-open { overflow: hidden; }
   .schedule-item__status { font-size: 0.6rem; }
 
   /* Standings: hide extra stat columns (GP, GC, SG) */
-  .standings-table th:nth-child(n+7),
-  .standings-table td:nth-child(n+7) { display: none; }
+  .standings-table th:nth-child(n+7):nth-child(-n+9),
+  .standings-table td:nth-child(n+7):nth-child(-n+9),
+  .standings-table .th-form,
+  .standings-table .td-form { display: none; }
   .standings-table { font-size: 0.78rem; }
   .standings-table td { padding: 0.45rem 0.4rem; }
 
