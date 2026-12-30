@@ -2233,18 +2233,25 @@ body.modal-open { overflow: hidden; }
 
   /* Schedule: compress columns, truncate long team names */
   .schedule-item {
-    grid-template-columns: 52px 1fr 58px;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 0.35rem;
     padding: 0.55rem 0.75rem;
   }
+  .schedule-item__right {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+  }
   .schedule-item__time  { font-size: 0.82rem; }
-  .schedule-item__teams { grid-template-columns: 1fr 46px 1fr; gap: 0.2rem; }
-  .schedule-item__team  { font-size: 0.74rem; }
+  .schedule-item__teams { grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); gap: 0.2rem; }
+  .schedule-item__team  { font-size: 0.74rem; min-width: 0; }
   .schedule-item__team span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 80px;
+    min-width: 0;
   }
   .schedule-item__score { font-size: 0.78rem; }
   .schedule-item__score.has-score { font-size: 0.9rem; padding: 0.15rem 0.35rem; }
