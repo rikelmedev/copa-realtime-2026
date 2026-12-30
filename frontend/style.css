@@ -1780,6 +1780,7 @@ img { display: inline-block; vertical-align: middle; }
     grid-template-columns: 36px 1fr 36px 36px;
   }
   .scorers-head span:nth-child(3),
+  .scorers-head span:nth-child(6),
   .scorer-row .scorer-team,
   .scorer-pen { display: none; }
 }
