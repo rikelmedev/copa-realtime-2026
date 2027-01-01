@@ -2332,6 +2332,23 @@ a:focus-visible,
 
 button:focus:not(:focus-visible) { outline: none; }
 
+/* ─── Top bar em telas estreitas ────────────────────────────────────────────── */
+.top-bar__name { white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .top-bar__divider { display: none; }
+
+  /* Só o ponto fica visível; o texto continua disponível para leitores de tela */
+  #connectionLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* ─── Reduced Motion ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
