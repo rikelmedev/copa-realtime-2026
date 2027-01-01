@@ -3,7 +3,8 @@ const http = require('http');
 const { Server } = require('socket.io');
 const Redis = require('ioredis');
 
-const PORT = process.env.WS_PORT || 3001;
+// O Railway informa a porta em PORT; WS_PORT continua valendo fora dele
+const PORT = process.env.PORT || process.env.WS_PORT || 3001;
 
 const server = http.createServer();
 const io = new Server(server, {
